@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harvest Link PH</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1b4332;
+    --green-mid: #2d6a4f;
+    --green-light: #52b788;
+    --green-pale: #d8f3dc;
+    --yellow: #f4a261;
+    --yellow-dark: #e76f51;
+    --cream: #fefae0;
+    --white: #ffffff;
+    --gray-light: #f8f9fa;
+    --gray-mid: #dee2e6;
+    --gray-text: #6c757d;
+    --danger: #e63946;
+    --shadow: 0 4px 20px rgba(27,67,50,0.12);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(160deg, #1b4332 0%, #2d6a4f 40%, #52b788 100%);
+    min-height: 100vh;
+    color: #1b4332;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; flex-direction: column; min-height: 100vh; }
+  .screen.active { display: flex; }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: var(--green-dark);
+    color: var(--white);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .topbar-brand .leaf {
+    font-size: 22px;
+  }
+
+  .topbar-brand h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #d8f3dc;
+  }
+
+  .topbar-brand span {
+    font-size: 11px;
+    background: var(--yellow);
+    color: var(--green-dark);
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  .topbar-actions { display: flex; gap: 8px; align-items: center; }
+
+  .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .btn:active { transform: scale(0.95); }
+
+  .btn-outline {
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.4);
+    color: white;
+  }
+
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+  .btn-primary { background: var(--green-light); color: var(--green-dark); }
+  .btn-primary:hover { background: #74c69d; }
+
+  .btn-yellow { background: var(--yellow); color: var(--green-dark); }
+  .btn-yellow:hover { background: #f4b281; }
+
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-danger:hover { background: #c1121f; }
+
+  .btn-lg {
+    padding: 13px 30px;
+    font-size: 16px;
+    border-radius: var(--radius);
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ── LOGIN ── */
+  #login {
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .login-container {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    text-align: center;
+  }
+
+  .login-logo {
+    font-size: 56px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .login-container h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--green-dark);
+    margin-bottom: 4px;
+  }
+
+  .login-container .tagline {
+    font-size: 13px;
+    color: var(--gray-text);
+    margin-bottom: 28px;
+  }
+
+  .input-group {
+    position: relative;
+    margin-bottom: 14px;
+    text-align: left;
+  }
+
+  .input-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--gray-mid);
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    transition: border 0.2s;
+    background: var(--gray-light);
+    color: #1b4332;
+  }
+
+  .input-group input:focus {
+    outline: none;
+    border-color: var(--green-light);
+    background: white;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: var(--gray-text);
+    font-size: 13px;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-mid);
+  }
+
+  .login-buttons { display: flex; flex-direction: column; gap: 10px; }
+
+  .role-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .role-btn:active { transform: scale(0.97); }
+
+  .role-btn.buyer {
+    background: var(--green-dark);
+    color: white;
+  }
+
+  .role-btn.buyer:hover { background: var(--green-mid); }
+
+  .role-btn.farmer {
+    background: var(--cream);
+    color: var(--green-dark);
+    border: 2px solid var(--green-pale);
+  }
+
+  .role-btn.farmer:hover { background: var(--green-pale); }
+
+  .sdg-badge {
+    margin-top: 24px;
+    padding: 10px 14px;
+    background: var(--green-pale);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--green-mid);
+    font-weight: 600;
+  }
+
+  /* ── CONTENT WRAPPER ── */
+  .content {
+    flex: 1;
+    padding: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* ── BANNER SLIDER ── */
+  .slider-wrap {
+    border-radius: var(--radius);
+    overflow: hidden;
+    height: 200px;
+    margin-bottom: 24px;
+    position: relative;
+    box-shadow: var(--shadow);
+  }
+
+  @media(min-width: 600px) { .slider-wrap { height: 240px; } }
+
+  .slides {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    animation: slide 12s infinite;
+  }
+
+  .slides img {
+    width: calc(100% / 3);
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .slider-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(27,67,50,0.75));
+    padding: 20px 18px 14px;
+    color: white;
+  }
+
+  .slider-overlay h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+  }
+
+  .slider-overlay p {
+    font-size: 12px;
+    opacity: 0.85;
+  }
+
+  @keyframes slide {
+    0%, 28%   { transform: translateX(0) }
+    33%, 61%  { transform: translateX(calc(-100% / 3)) }
+    66%, 94%  { transform: translateX(calc(-200% / 3)) }
+    100%      { transform: translateX(0) }
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--green-pale);
+  }
+
+  /* ── PRODUCTS GRID ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 14px;
+  }
+
+  @media(min-width: 480px) {
+    .products-grid { grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); }
+  }
+
+  .product-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(27,67,50,0.18);
+  }
+
+  .product-card img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+  }
+
+  .product-card .card-body {
+    padding: 10px 12px 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 3px;
+  }
+
+  .product-card .desc {
+    font-size: 11px;
+    color: var(--gray-text);
+    margin-bottom: 8px;
+    flex: 1;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .product-card .price {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--green-mid);
+    margin-bottom: 8px;
+  }
+
+  .add-cart-btn {
+    width: 100%;
+    padding: 8px;
+    background: var(--green-dark);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .add-cart-btn:hover { background: var(--green-mid); }
+  .add-cart-btn:active { transform: scale(0.97); }
+
+  /* ── EMPTY STATE ── */
+  .empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--gray-text);
+  }
+
+  .empty .empty-icon { font-size: 52px; margin-bottom: 12px; }
+  .empty p { font-size: 14px; }
+  .empty h3 { font-size: 18px; color: var(--green-mid); margin-bottom: 6px; }
+
+  /* ── FARMER PRODUCTS LIST ── */
+  .farmer-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .farmer-item {
+    background: white;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .farmer-item img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+
+  .farmer-item-info { flex: 1; }
+  .farmer-item-info h4 { font-size: 15px; color: var(--green-dark); }
+  .farmer-item-info p { font-size: 13px; color: var(--gray-text); }
+  .farmer-item-info .fprice { font-weight: 700; color: var(--green-mid); font-size: 15px; }
+
+  .farmer-item-del {
+    background: #fff0f0;
+    color: var(--danger);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+
+  .farmer-item-del:hover { background: #ffd5d5; }
+
+  /* ── CART ── */
+  .cart-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .cart-item {
+    background: white;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .cart-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+
+  .cart-item-info { flex: 1; }
+  .cart-item-info h4 { font-size: 15px; color: var(--green-dark); }
+  .cart-item-info .cprice { font-weight: 700; color: var(--green-mid); font-size: 15px; }
+
+  .cart-remove {
+    background: none;
+    border: none;
+    color: var(--danger);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 6px;
+    flex-shrink: 0;
+  }
+
+  .cart-summary {
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-top: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .cart-summary .total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gray-mid);
+  }
+
+  .cart-summary .total-row:last-child { border-bottom: none; }
+
+  .cart-summary .grand-total {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--green-dark);
+  }
+
+  .checkout-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--green-dark);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 14px;
+    transition: background 0.2s;
+  }
+
+  .checkout-btn:hover { background: var(--green-mid); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 500;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  @media(min-width: 600px) {
+    .modal-overlay { align-items: center; padding: 20px; }
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal-box {
+    background: white;
+    border-radius: 24px 24px 0 0;
+    padding: 28px 24px 30px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+
+  @media(min-width: 600px) {
+    .modal-box { border-radius: 24px; }
+  }
+
+  .modal-handle {
+    width: 40px;
+    height: 4px;
+    background: var(--gray-mid);
+    border-radius: 2px;
+    margin: 0 auto 20px;
+    display: block;
+  }
+
+  @media(min-width: 600px) { .modal-handle { display: none; } }
+
+  .modal-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--green-dark);
+    margin-bottom: 18px;
+  }
+
+  .modal-box input,
+  .modal-box textarea,
+  .modal-box select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--gray-mid);
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    margin-bottom: 12px;
+    transition: border 0.2s;
+    background: var(--gray-light);
+    color: #1b4332;
+  }
+
+  .modal-box input:focus,
+  .modal-box textarea:focus {
+    outline: none;
+    border-color: var(--green-light);
+    background: white;
+  }
+
+  .modal-box textarea { min-height: 80px; resize: vertical; }
+
+  .file-upload {
+    border: 2px dashed var(--gray-mid);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+    background: var(--gray-light);
+  }
+
+  .file-upload:hover { border-color: var(--green-light); }
+
+  .file-upload input { display: none; }
+  .file-upload p { font-size: 13px; color: var(--gray-text); margin-top: 6px; }
+  .file-upload .icon { font-size: 28px; }
+
+  #imgPreview {
+    width: 100%;
+    max-height: 140px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+    display: none;
+  }
+
+  .modal-actions { display: flex; gap: 10px; margin-top: 4px; }
+
+  .modal-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .modal-actions .save { background: var(--green-dark); color: white; }
+  .modal-actions .save:hover { background: var(--green-mid); }
+  .modal-actions .cancel { background: var(--gray-light); color: var(--gray-text); border: 2px solid var(--gray-mid); }
+
+  /* ── ABOUT MODAL ── */
+  .about-modal-box {
+    max-width: 400px;
+  }
+
+  .sdg-circle {
+    width: 70px;
+    height: 70px;
+    background: var(--green-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 26px;
+    font-weight: 800;
+    color: white;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .about-modal-box h3 {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .about-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gray-mid);
+    font-size: 14px;
+  }
+
+  .about-row:last-of-type { border-bottom: none; }
+
+  .about-row span:first-child { color: var(--gray-text); font-weight: 600; }
+  .about-row span:last-child { font-weight: 700; color: var(--green-dark); text-align: right; }
+
+  .about-desc {
+    background: var(--green-pale);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--green-mid);
+    line-height: 1.6;
+    margin-top: 14px;
+    margin-bottom: 18px;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--green-dark);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    z-index: 1000;
+    transition: transform 0.3s cubic-bezier(.34,1.56,.64,1);
+    white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── CART BADGE ── */
+  .cart-badge {
+    background: var(--yellow);
+    color: var(--green-dark);
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: -4px;
+    vertical-align: middle;
+  }
+
+  /* ── BACK BTN ── */
+  .back-btn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .back-btn:hover { background: rgba(255,255,255,0.25); }
+
+  /* ── CATEGORY PILLS ── */
+  .category-pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+  }
+
+  .category-pills::-webkit-scrollbar { display: none; }
+
+  .pill {
+    padding: 6px 16px;
+    border-radius: 20px;
+    background: white;
+    color: var(--green-mid);
+    font-size: 12px;
+    font-weight: 700;
+    border: 2px solid var(--green-pale);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .pill.active, .pill:hover {
+    background: var(--green-dark);
+    color: white;
+    border-color: var(--green-dark);
+  }
+
+  /* ── FAB ── */
+  .fab {
+    position: fixed;
+    bottom: 28px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    background: var(--yellow);
+    color: var(--green-dark);
+    border: none;
+    border-radius: 50%;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    transition: transform 0.2s;
+  }
+
+  .fab:hover { transform: scale(1.08); }
+  .fab:active { transform: scale(0.94); }
+  .fab.visible { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════ LOGIN ══════════════ -->
+<div id="login" class="screen active">
+  <div class="content" style="display:flex;align-items:center;justify-content:center;min-height:100vh;">
+    <div class="login-container">
+      <span class="login-logo">🌾</span>
+      <h1>Harvest Link PH</h1>
+      <p class="tagline">Connecting farmers & buyers across the Philippines</p>
+
+      <div class="input-group">
+        <label>Username</label>
+        <input id="user" type="text" placeholder="Enter username" autocomplete="username">
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input id="pass" type="password" placeholder="Enter password" autocomplete="current-password">
+      </div>
+
+      <div class="divider">Login as</div>
+
+      <div class="login-buttons">
+        <button class="role-btn buyer" onclick="login('buyer')">🛒 Login as Buyer</button>
+        <button class="role-btn farmer" onclick="login('farmer')">🌱 Login as Farmer</button>
+      </div>
+
+      <div class="sdg-badge">
+        🌍 Supporting SDG #2 — Zero Hunger
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ BUYER ══════════════ -->
+<div id="buyer" class="screen">
+  <div class="topbar">
+    <div class="topbar-brand">
+      <span class="leaf">🌾</span>
+      <h2>Harvest Link <span>Buyer</span></h2>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-outline" onclick="showAbout()">About</button>
+      <button class="btn btn-yellow" onclick="show('cart')">
+        🛒 <span id="cartCount" class="cart-badge">0</span>
+      </button>
+      <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="slider-wrap">
+      <div class="slides">
+        <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=800&q=80" alt="Fresh produce">
+        <img src="https://images.unsplash.com/photo-1506617420156-8e4536971650?w=800&q=80" alt="Farm market">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80" alt="Vegetables">
+      </div>
+      <div class="slider-overlay">
+        <h3>Fresh from Filipino Farms 🇵🇭</h3>
+        <p>Supporting local farmers, ending hunger</p>
+      </div>
+    </div>
+
+    <div class="section-label">Browse Products</div>
+
+    <div id="products" class="products-grid"></div>
+  </div>
+</div>
+
+<!-- ══════════════ FARMER ══════════════ -->
+<div id="farmer" class="screen">
+  <div class="topbar">
+    <div class="topbar-brand">
+      <span class="leaf">🌾</span>
+      <h2>Harvest Link <span>Farmer</span></h2>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-outline" onclick="showAbout()">About</button>
+      <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="section-label">My Listings</div>
+    <div id="myProducts" class="farmer-list"></div>
+  </div>
+
+  <button class="fab visible" id="fab" onclick="openModal()" title="Add Product">+</button>
+</div>
+
+<!-- ══════════════ CART ══════════════ -->
+<div id="cart" class="screen">
+  <div class="topbar">
+    <button class="back-btn" onclick="back()">←</button>
+    <div class="topbar-brand">
+      <h2>My Cart</h2>
+    </div>
+    <div></div>
+  </div>
+
+  <div class="content">
+    <div class="section-label">Selected Items</div>
+    <div id="cartList" class="cart-list"></div>
+    <div id="cartSummary"></div>
+  </div>
+</div>
+
+<!-- ══════════════ ADD PRODUCT MODAL ══════════════ -->
+<div id="productModal" class="modal-overlay">
+  <div class="modal-box">
+    <span class="modal-handle"></span>
+    <h3>🌱 Add New Product</h3>
+
+    <input id="pName" placeholder="Product name (e.g., Sweet Mango)" type="text">
+    <input id="pPrice" placeholder="Price per kg / unit (e.g., 85)" type="number" min="0">
+    <textarea id="pDesc" placeholder="Description (freshness, farm origin, etc.)"></textarea>
+
+    <label for="fileInput" class="file-upload">
+      <div class="icon">📷</div>
+      <p>Tap to upload product photo</p>
+      <input type="file" id="fileInput" accept="image/*" onchange="previewImage(this)">
+    </label>
+    <img id="imgPreview" alt="Preview">
+
+    <div class="modal-actions">
+      <button class="save" onclick="saveProduct()">Save Listing</button>
+      <button class="cancel" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ABOUT MODAL ══════════════ -->
+<div id="aboutModal" class="modal-overlay">
+  <div class="modal-box about-modal-box">
+    <span class="modal-handle"></span>
+    <div class="sdg-circle">2</div>
+    <h3>About Harvest Link PH</h3>
+
+    <div class="about-row">
+      <span>SDG Number</span><span>Goal 2 — Zero Hunger</span>
+    </div>
+    <div class="about-row">
+      <span>App Name</span><span>Harvest Link PH</span>
+    </div>
+    <div class="about-row">
+      <span>Platform</span><span>Web / Mobile</span>
+    </div>
+    <div class="about-row">
+      <span>Region</span><span>Philippines 🇵🇭</span>
+    </div>
+
+    <div class="about-desc">
+      A mobile-first marketplace connecting Filipino farmers directly with buyers — reducing food waste, cutting middlemen, and ensuring nutritious food reaches every table.
+    </div>
+
+    <button onclick="closeAbout()" style="width:100%;padding:13px;background:var(--green-dark);color:white;border:none;border-radius:var(--radius-sm);font-family:'Nunito',sans-serif;font-weight:700;font-size:15px;cursor:pointer;">Close</button>
+  </div>
+</div>
+
+<script>
+  let products = JSON.parse(localStorage.getItem('hlProducts') || '[]');
+  let cart = JSON.parse(localStorage.getItem('hlCart') || '[]');
+  let role = '';
+
+  // ── UTILS ──
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function updateCartBadge() {
+    document.getElementById('cartCount').textContent = cart.length;
+  }
+
+  // ── NAV ──
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+    if (id === 'buyer')  loadProducts();
+    if (id === 'farmer') loadFarmer();
+    if (id === 'cart')   loadCart();
+  }
+
+  function login(r) {
+    role = r;
+    show(r);
+  }
+
+  function logout() {
+    role = '';
+    show('login');
+  }
+
+  function back() { show(role); }
+
+  // ── BUYER: PRODUCTS ──
+  function loadProducts() {
+    updateCartBadge();
+    const box = document.getElementById('products');
+    if (!products.length) {
+      box.innerHTML = `<div class="empty" style="grid-column:1/-1">
+        <div class="empty-icon">🛒</div>
+        <h3>No Products Yet</h3>
+        <p>Farmers haven't listed any products yet.</p>
+      </div>`;
+      return;
+    }
+    box.innerHTML = products.map(p => `
+      <div class="product-card">
+        <img src="${p.image}" alt="${p.name}">
+        <div class="card-body">
+          <h4>${p.name}</h4>
+          <p class="desc">${p.description || 'Fresh from the farm.'}</p>
+          <div class="price">₱${parseFloat(p.price).toFixed(2)}</div>
+          <button class="add-cart-btn" onclick="addToCart(${p.id})">+ Add to Cart</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function addToCart(id) {
+    const p = products.find(p => p.id === id);
+    if (!p) return;
+    cart.push({ ...p });
+    localStorage.setItem('hlCart', JSON.stringify(cart));
+    updateCartBadge();
+    toast('✅ ' + p.name + ' added to cart!');
+  }
+
+  // ── FARMER: LISTINGS ──
+  function loadFarmer() {
+    const box = document.getElementById('myProducts');
+    if (!products.length) {
+      box.innerHTML = `<div class="empty">
+        <div class="empty-icon">🌱</div>
+        <h3>No Listings Yet</h3>
+        <p>Tap the + button below to add your first product.</p>
+      </div>`;
+      return;
+    }
+    box.innerHTML = products.map(p => `
+      <div class="farmer-item">
+        <img src="${p.image}" alt="${p.name}">
+        <div class="farmer-item-info">
+          <h4>${p.name}</h4>
+          <p>${p.description || ''}</p>
+          <div class="fprice">₱${parseFloat(p.price).toFixed(2)}</div>
+        </div>
+        <button class="farmer-item-del" onclick="deleteProduct(${p.id})">🗑</button>
+      </div>`).join('');
+  }
+
+  function deleteProduct(id) {
+    if (!confirm('Remove this product?')) return;
+    products = products.filter(p => p.id !== id);
+    localStorage.setItem('hlProducts', JSON.stringify(products));
+    loadFarmer();
+    toast('Product removed.');
+  }
+
+  // ── CART ──
+  function loadCart() {
+    const box = document.getElementById('cartList');
+    const sumBox = document.getElementById('cartSummary');
+
+    if (!cart.length) {
+      box.innerHTML = `<div class="empty">
+        <div class="empty-icon">🛒</div>
+        <h3>Cart is Empty</h3>
+        <p>Go back and add some fresh products!</p>
+      </div>`;
+      sumBox.innerHTML = '';
+      return;
+    }
+
+    box.innerHTML = cart.map((c, i) => `
+      <div class="cart-item">
+        <img src="${c.image}" alt="${c.name}">
+        <div class="cart-item-info">
+          <h4>${c.name}</h4>
+          <div class="cprice">₱${parseFloat(c.price).toFixed(2)}</div>
+        </div>
+        <button class="cart-remove" onclick="removeFromCart(${i})">✕</button>
+      </div>`).join('');
+
+    const total = cart.reduce((s, c) => s + parseFloat(c.price), 0);
+    sumBox.innerHTML = `
+      <div class="cart-summary">
+        <div class="total-row">
+          <span>Items</span><span>${cart.length}</span>
+        </div>
+        <div class="total-row">
+          <span class="grand-total">Total</span>
+          <span class="grand-total">₱${total.toFixed(2)}</span>
+        </div>
+        <button class="checkout-btn" onclick="checkout()">✅ Checkout</button>
+      </div>`;
+  }
+
+  function removeFromCart(i) {
+    cart.splice(i, 1);
+    localStorage.setItem('hlCart', JSON.stringify(cart));
+    updateCartBadge();
+    loadCart();
+  }
+
+  function checkout() {
+    cart = [];
+    localStorage.setItem('hlCart', JSON.stringify(cart));
+    updateCartBadge();
+    loadCart();
+    toast('🎉 Order placed! Salamat!');
+  }
+
+  // ── MODALS ──
+  function openModal() {
+    document.getElementById('pName').value = '';
+    document.getElementById('pPrice').value = '';
+    document.getElementById('pDesc').value = '';
+    document.getElementById('fileInput').value = '';
+    document.getElementById('imgPreview').style.display = 'none';
+    document.getElementById('productModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('productModal').classList.remove('open');
+  }
+
+  function showAbout() { document.getElementById('aboutModal').classList.add('open'); }
+  function closeAbout() { document.getElementById('aboutModal').classList.remove('open'); }
+
+  // Close modal on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+  });
+
+  // ── SAVE PRODUCT ──
+  function previewImage(input) {
+    if (!input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const prev = document.getElementById('imgPreview');
+      prev.src = e.target.result;
+      prev.style.display = 'block';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  function saveProduct() {
+    const name = document.getElementById('pName').value.trim();
+    const price = document.getElementById('pPrice').value.trim();
+    const desc = document.getElementById('pDesc').value.trim();
+    const file = document.getElementById('fileInput').files[0];
+
+    if (!name) { toast('⚠️ Enter a product name.'); return; }
+    if (!price || isNaN(price)) { toast('⚠️ Enter a valid price.'); return; }
+    if (!file) { toast('⚠️ Please upload a product photo.'); return; }
+
+    const reader = new FileReader();
+    reader.onload = e => {
+      products.push({
+        id: Date.now(),
+        name,
+        price,
+        description: desc,
+        image: e.target.result
+      });
+      localStorage.setItem('hlProducts', JSON.stringify(products));
+      closeModal();
+      loadFarmer();
+      toast('🌱 Product listed successfully!');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // ── INIT ──
+  updateCartBadge();
+</script>
+</body>
+</html>
